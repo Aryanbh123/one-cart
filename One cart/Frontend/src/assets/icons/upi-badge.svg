@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none">
+  <rect x="0.75" y="0.75" width="118.5" height="38.5" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <path d="M24 12L31 20L24 28V12Z" fill="#097939"/>
+  <path d="M29 12L36 20L29 28V12Z" fill="#F47920"/>
+  <text x="44" y="24.5" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="1" fill="#0F172A">UPI</text>
+</svg>

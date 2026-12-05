@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <mask id="basket-slots">
+      <rect width="64" height="64" fill="white"/>
+      <rect x="20" y="34" width="4.2" height="13" rx="2.1" fill="black"/>
+      <rect x="29.9" y="34" width="4.2" height="13" rx="2.1" fill="black"/>
+      <rect x="39.8" y="34" width="4.2" height="13" rx="2.1" fill="black"/>
+    </mask>
+  </defs>
+  <!-- Angled basket handles -->
+  <path d="M19 24L27.5 11" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round"/>
+  <path d="M45 24L36.5 11" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round"/>
+  <!-- Top rim -->
+  <rect x="7" y="22" width="50" height="6.5" rx="3.25" fill="#FFFFFF"/>
+  <!-- Tapered basket body with 3 clean cutouts -->
+  <path d="M10.5 28H53.5L49.4 49.5C48.9 51.8 46.9 53.5 44.5 53.5H19.5C17.1 53.5 15.1 51.8 14.6 49.5L10.5 28Z" fill="#FFFFFF" mask="url(#basket-slots)"/>
+</svg>

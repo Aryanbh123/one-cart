@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none">
+  <rect x="0.75" y="0.75" width="118.5" height="38.5" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <path d="M22 27L27.5 13H32L26.5 27H22Z" fill="#072654"/>
+  <path d="M28.5 27L34 13H37.5L32 27H28.5Z" fill="#3395FF"/>
+  <text x="42" y="24" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#072654">Razorpay</text>
+</svg>
