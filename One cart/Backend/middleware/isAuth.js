@@ -9,7 +9,7 @@ const isAuth = async (req, res, next) => {
         }
 
         const verifyToken = jwt.verify(token, process.env.JWT_SECRET);
-        if (!verifyToken) {
+        if (!verifyToken || !verifyToken.userId) {
             return res.status(401).json({ message: "invalid token" });
         }
 

@@ -1,16 +1,20 @@
 import User from "../model/userModel.js"
 import validator from "validator"
 import bcrypt from "bcryptjs"
-import { gentoken } from "../config/token.js"
+import { gentoken, gentoken1 } from "../config/token.js"
 
-const setTokenCookie = async (res, userId) => {
-    const token = await gentoken(userId)
-    res.cookie("token", token, {
+const attachAuthCookie = (res, token, cookieName = "token") => {
+    res.cookie(cookieName, token, {
         httpOnly: true,
         secure: false,
         sameSite: "strict",
         maxAge: 7 * 24 * 60 * 60 * 1000
     })
+}
+
+const setTokenCookie = async (res, userId) => {
+    const token = await gentoken(userId)
+    attachAuthCookie(res, token)
 }
 
 // registration controller
@@ -99,5 +103,33 @@ export const logout = async (req,res) =>{
         return res.status(500).json({message:`logout error ${error}`})    
     }
     
+}
+
+export const adminLogin = async (req,res) => {
+    try{
+        const {email,password} = req.body || {}
+        if(!email || !password){
+            return res.status(400).json({message:"Email and password are required"})
+        }
+        if(email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD){
+            const token = await gentoken1(email)
+            attachAuthCookie(res, token, "adminToken")
+            return res.status(200).json({message:"Admin login successful", admin:{email}})
+        }
+        return res.status(401).json({message:"Invalid admin email or password"})
+    }catch(error){
+        console.log("admin login error", error)
+        return res.status(500).json({message:`admin login error ${error}`})
+    }
+}
+
+export const adminLogout = async (req,res) => {
+    try{
+        res.clearCookie("adminToken")
+        return res.status(200).json({message:"admin logout successfully"})
+    }catch(error){
+        console.log("admin logout error", error)
+        return res.status(500).json({message:`admin logout error ${error}`})
+    }
 }
 

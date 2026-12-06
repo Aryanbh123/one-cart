@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none">
+  <!-- Icon mark -->
+  <rect x="4" y="8" width="48" height="48" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <path d="M14 21H17.5L21 37C21.3 38.2 22.3 39 23.5 39H36.5C37.7 39 38.7 38.2 38.9 37L41 26.5H19" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 22.5L29 19.5V31" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="23.5" cy="44.5" r="2.3" fill="#2DD4BF"/>
+  <circle cx="36.5" cy="44.5" r="2.3" fill="#2DD4BF"/>
+
+  <!-- Wordmark -->
+  <text x="66" y="39" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" letter-spacing="2.5" fill="#F8FAFC">ONE</text>
+  <text x="133" y="39" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="500" letter-spacing="2.5" fill="#2DD4BF">CART</text>
+  <text x="67" y="51" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" letter-spacing="3.2" fill="#94A3B8">FASHION &amp; APPAREL</text>
+</svg>

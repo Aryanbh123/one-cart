@@ -1,9 +1,21 @@
 import express from "express";
-import { getCurrentUser } from "../controller/userController.js";
+import {
+  deleteUser,
+  getAdmin,
+  getAllUsers,
+  getCurrentUser,
+} from "../controller/userController.js";
+import adminAuth from "../middleware/adminAuth.js";
 import isAuth from "../middleware/isAuth.js";
 
-let userRoutes = express.Router()
+const userRoutes = express.Router();
 
-userRoutes.get("/getcurrentuser",isAuth,getCurrentUser)
+// Storefront user route
+userRoutes.get("/getcurrentuser", isAuth, getCurrentUser);
 
-export default userRoutes
+// Admin user routes
+userRoutes.get("/getadmin", adminAuth, getAdmin);
+userRoutes.get("/all", adminAuth, getAllUsers);
+userRoutes.delete("/:id", adminAuth, deleteUser);
+
+export default userRoutes;
