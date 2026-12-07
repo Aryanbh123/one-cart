@@ -5,6 +5,8 @@ import connectDb from './config/db.js'
 import cookieParser from 'cookie-parser'
 import authRoutes from './routes/authRoutes.js'
 import userRoutes from './routes/userRoutes.js'
+import productRoutes from './routes/productRoutes.js'
+import orderRoutes from './routes/orderRoutes.js'
 dotenv.config()
 
 let PORT = process.env.PORT || 6000
@@ -20,6 +22,8 @@ app.use(cors({
 
 app.use("/api/auth",authRoutes)
 app.use("/api/user",userRoutes)
+app.use("/api/product",productRoutes)
+app.use("/api/order",orderRoutes)
 
 app.get('/', (req, res) => {
     res.send("Hello from server")
