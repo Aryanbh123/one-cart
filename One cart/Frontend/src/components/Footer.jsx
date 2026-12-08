@@ -8,20 +8,23 @@ const PAYMENT_BADGES = [
   { src: assets.codBadge, alt: "Cash on Delivery" },
 ];
 
-function Footer({ onSelectCategory }) {
-  const jumpToCategory = (category) => {
-    onSelectCategory?.(category);
-    const el = document.getElementById("collections");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+const SHOP_LINKS = [
+  { label: "All Collections", to: "/collections" },
+  { label: "Men's Collection", to: "/collections?category=Men" },
+  { label: "Women's Collection", to: "/collections?category=Women" },
+  { label: "Kids' Edit", to: "/collections?category=Kids" },
+];
 
+function Footer() {
   return (
     <footer className="bg-[#081B20] text-slate-300 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-5 space-y-4">
-            <img src={assets.logoDarkSvg} alt="One Cart" className="h-9 w-auto" />
+            <Link to="/" className="inline-block">
+              <img src={assets.logoDarkSvg} alt="One Cart" className="h-9 w-auto" />
+            </Link>
             <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
               Thoughtfully tailored fashion essentials across Men, Women, and Kids. Designed for everyday comfort, enduring fabrics, and effortless styling.
             </p>
@@ -43,26 +46,35 @@ function Footer({ onSelectCategory }) {
               Shop
             </h3>
             <ul className="space-y-2.5 text-sm">
-              {["All", "Men", "Women", "Kids"].map((cat) => (
-                <li key={cat}>
-                  <button
-                    type="button"
-                    onClick={() => jumpToCategory(cat)}
-                    className="text-slate-400 hover:text-[#86D7E5] transition-colors cursor-pointer"
+              {SHOP_LINKS.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.to}
+                    className="text-slate-400 hover:text-[#86D7E5] transition-colors"
                   >
-                    {cat === "All" ? "New Arrivals" : `${cat}'s Collection`}
-                  </button>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Customer Care */}
+          {/* Company & Account */}
           <div className="lg:col-span-2 space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
-              Account
+              Company
             </h3>
             <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link to="/about" className="text-slate-400 hover:text-[#86D7E5] transition-colors">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="text-slate-400 hover:text-[#86D7E5] transition-colors">
+                  Contact &amp; Support
+                </Link>
+              </li>
               <li>
                 <Link to="/login" className="text-slate-400 hover:text-[#86D7E5] transition-colors">
                   Sign in
@@ -72,11 +84,6 @@ function Footer({ onSelectCategory }) {
                 <Link to="/signup" className="text-slate-400 hover:text-[#86D7E5] transition-colors">
                   Create account
                 </Link>
-              </li>
-              <li>
-                <a href="#policy" className="text-slate-400 hover:text-[#86D7E5] transition-colors">
-                  Returns &amp; Exchange
-                </a>
               </li>
             </ul>
           </div>
