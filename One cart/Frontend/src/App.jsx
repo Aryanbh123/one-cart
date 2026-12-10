@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import CartDrawer from "./components/CartDrawer";
 import { shopDataContext } from "./context/ShopContext";
 import About from "./pages/about";
+import Cart from "./pages/cart";
 import Collections from "./pages/collections";
 import Contact from "./pages/contact";
 import Home from "./pages/home";
@@ -21,7 +22,8 @@ function App() {
     clearCart,
   } = useContext(shopDataContext) || {};
 
-  const isAuthPage = pathname === "/login" || pathname === "/signup";
+  const isAuthPage =
+    pathname === "/login" || pathname === "/signup" || pathname === "/cart";
 
   return (
     <>
@@ -30,6 +32,7 @@ function App() {
         <Route path="/collections" element={<Collections />} />
         <Route path="/product" element={<Product />} />
         <Route path="/product/:productId" element={<Product />} />
+        <Route path="/cart" element={<Cart />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/signup" element={<Registration />} />

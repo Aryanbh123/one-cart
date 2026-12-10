@@ -7,7 +7,7 @@ import {
   FiTag,
   FiZap,
 } from "react-icons/fi";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { assets } from "../assets/assets";
 import Footer from "../components/Footer";
 import Nav from "../components/Nav";
@@ -39,7 +39,8 @@ const BANK_OFFERS = [
 ];
 
 function ProductDetailContent({ product, relatedProducts }) {
-  const { wishlist = [], toggleWishlist, addToCart, setIsCartOpen } =
+  const navigate = useNavigate();
+  const { wishlist = [], toggleWishlist, addToCart } =
     useContext(shopDataContext) || {};
 
   const gallery = product.images?.length ? product.images : [product.image];
@@ -79,7 +80,7 @@ function ProductDetailContent({ product, relatedProducts }) {
 
   const handleBuyNow = () => {
     addToCart?.(product, selectedSize, qty);
-    setIsCartOpen?.(true);
+    navigate("/cart");
   };
 
   const handlePincodeCheck = (e) => {

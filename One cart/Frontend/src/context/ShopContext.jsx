@@ -173,6 +173,29 @@ function ShopContext({ children }) {
     );
   }, []);
 
+  const updateCartItemSize = useCallback((id, oldSize, newSize) => {
+    if (!newSize || oldSize === newSize) return;
+    setCartItems((prev) => {
+      const target = prev.find((i) => i.id === id && i.size === oldSize);
+      if (!target) return prev;
+      const existingNew = prev.find((i) => i.id === id && i.size === newSize);
+
+      if (existingNew) {
+        return prev
+          .filter((i) => !(i.id === id && i.size === oldSize))
+          .map((i) =>
+            i.id === id && i.size === newSize
+              ? { ...i, qty: i.qty + target.qty }
+              : i
+          );
+      }
+
+      return prev.map((i) =>
+        i.id === id && i.size === oldSize ? { ...i, size: newSize } : i
+      );
+    });
+  }, []);
+
   const clearCart = useCallback(() => setCartItems([]), []);
 
   const toggleWishlist = useCallback((productId) => {
@@ -197,6 +220,7 @@ function ShopContext({ children }) {
     setIsCartOpen,
     addToCart,
     updateCartQty,
+    updateCartItemSize,
     removeFromCart,
     clearCart,
     wishlist,

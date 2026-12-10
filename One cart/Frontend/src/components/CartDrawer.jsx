@@ -1,7 +1,5 @@
-import { useContext, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { assets } from "../assets/assets";
-import { userDataContext } from "../context/UserContext";
 
 const FREE_SHIPPING_THRESHOLD = 999;
 
@@ -14,15 +12,6 @@ function CartDrawer({
   onClearCart,
 }) {
   const navigate = useNavigate();
-  const { userData } = useContext(userDataContext) || {};
-  const [checkoutDone, setCheckoutDone] = useState(false);
-  const closeTimerRef = useRef(null);
-
-  useEffect(() => {
-    return () => {
-      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    };
-  }, []);
 
   if (!isOpen) return null;
 
@@ -30,18 +19,9 @@ function CartDrawer({
   const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : 99;
   const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
-  const handleCheckout = () => {
-    if (!userData?.name) {
-      onClose();
-      navigate("/login");
-      return;
-    }
-    setCheckoutDone(true);
-    onClearCart();
-    closeTimerRef.current = setTimeout(() => {
-      setCheckoutDone(false);
-      onClose();
-    }, 1800);
+  const handleOpenCartPage = () => {
+    onClose();
+    navigate("/cart");
   };
 
   return (
@@ -49,14 +29,14 @@ function CartDrawer({
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-[#081B20]/45 backdrop-blur-xs transition-opacity"
       />
 
       {/* Drawer Panel */}
       <aside className="relative z-10 w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
         <header className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-[#0F172A]">Shopping Bag</h2>
+            <h2 className="text-lg font-bold text-[#081B20]">Shopping Bag</h2>
             <p className="text-xs text-slate-500">
               {items.reduce((sum, i) => sum + i.qty, 0)} item(s) selected
             </p>
@@ -80,7 +60,7 @@ function CartDrawer({
               </p>
             ) : (
               <p className="text-slate-600">
-                Add <strong className="text-[#0F172A]">₹{remainingForFree}</strong> more for free shipping.
+                Add <strong className="text-[#081B20]">₹{remainingForFree}</strong> more for free shipping.
               </p>
             )}
           </div>
@@ -88,34 +68,36 @@ function CartDrawer({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
-          {checkoutDone ? (
-            <div className="h-full flex flex-col items-center justify-center text-center space-y-3 py-12">
-              <div className="h-14 w-14 rounded-full bg-teal-50 flex items-center justify-center">
-                <img src={assets.qualityIcon} alt="" className="h-8 w-8" />
-              </div>
-              <h3 className="text-lg font-bold text-[#0F172A]">Order Confirmed</h3>
-              <p className="text-sm text-slate-500 max-w-xs">
-                Thanks for shopping with One Cart! Your curated pieces are being prepared.
-              </p>
-            </div>
-          ) : items.length === 0 ? (
+          {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center space-y-4 py-12">
               <img src={assets.emptyCart} alt="Empty bag" className="h-32 w-auto" />
               <div>
-                <h3 className="text-base font-semibold text-[#0F172A]">
+                <h3 className="text-base font-semibold text-[#081B20]">
                   Your shopping bag is empty
                 </h3>
                 <p className="text-sm text-slate-500 mt-1">
                   Explore Men, Women, and Kids arrivals to add items.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="rounded-full bg-[#0F172A] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#0D9488] transition cursor-pointer"
-              >
-                Browse Collection
-              </button>
+              <div className="flex flex-wrap justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleOpenCartPage}
+                  className="rounded-full bg-[#081B20] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#0D9488] transition cursor-pointer"
+                >
+                  Open Cart Page
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    navigate("/collections");
+                  }}
+                  className="rounded-full border border-slate-300 px-5 py-2.5 text-xs font-semibold text-[#081B20] hover:border-[#081B20] transition cursor-pointer"
+                >
+                  Browse Collection
+                </button>
+              </div>
             </div>
           ) : (
             items.map((item) => (
@@ -179,7 +161,7 @@ function CartDrawer({
         </div>
 
         {/* Footer Summary */}
-        {items.length > 0 && !checkoutDone && (
+        {items.length > 0 && (
           <footer className="border-t border-slate-200 p-6 bg-slate-50 space-y-4">
             <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-slate-600">
@@ -190,19 +172,28 @@ function CartDrawer({
                 <span>Shipping</span>
                 <span>{shippingFee === 0 ? "Free" : `₹${shippingFee}`}</span>
               </div>
-              <div className="flex justify-between text-base font-bold text-[#0F172A] pt-2 border-t border-slate-200">
+              <div className="flex justify-between text-base font-bold text-[#081B20] pt-2 border-t border-slate-200">
                 <span>Total</span>
                 <span>₹{(subtotal + shippingFee).toLocaleString("en-IN")}</span>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCheckout}
-              className="w-full rounded-xl bg-[#0F172A] py-3.5 text-sm font-semibold text-white hover:bg-[#0D9488] transition cursor-pointer"
-            >
-              {userData?.name ? "Proceed to Checkout" : "Sign in to Checkout"}
-            </button>
+            <div className="flex gap-2.5">
+              <button
+                type="button"
+                onClick={() => onClearCart?.()}
+                className="rounded-xl border border-slate-300 px-4 py-3.5 text-xs font-semibold text-slate-600 hover:border-rose-300 hover:text-rose-600 transition cursor-pointer"
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                onClick={handleOpenCartPage}
+                className="flex-1 rounded-xl bg-[#F97316] py-3.5 text-sm font-bold text-white hover:bg-[#ea660c] transition cursor-pointer"
+              >
+                View Cart &amp; Checkout
+              </button>
+            </div>
           </footer>
         )}
       </aside>

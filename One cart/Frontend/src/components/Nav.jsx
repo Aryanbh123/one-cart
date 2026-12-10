@@ -19,6 +19,7 @@ const QUICK_CATEGORIES = [
   { label: "Women", to: "/collections?category=Women" },
   { label: "Kids", to: "/collections?category=Kids" },
   { label: "New Arrivals", to: "/collections" },
+  { label: "My Cart", to: "/cart" },
   { label: "Customer Care", to: "/contact" },
 ];
 
